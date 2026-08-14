@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="260" viewBox="0 0 980 260">
+<rect width="980" height="260" fill="white"/>
+<g transform="translate(10,0)">
+<g transform="translate(0,18)">
+<line x1="44" y1="188.0" x2="450" y2="188.0" stroke="#ddd"/>
+<text x="40" y="192.0" text-anchor="end" font-size="9" fill="#555">0</text>
+<line x1="44" y1="141.0" x2="450" y2="141.0" stroke="#ddd"/>
+<text x="40" y="145.0" text-anchor="end" font-size="9" fill="#555">15</text>
+<line x1="44" y1="94.0" x2="450" y2="94.0" stroke="#ddd"/>
+<text x="40" y="98.0" text-anchor="end" font-size="9" fill="#555">30</text>
+<line x1="44" y1="47.0" x2="450" y2="47.0" stroke="#ddd"/>
+<text x="40" y="51.0" text-anchor="end" font-size="9" fill="#555">45</text>
+<line x1="44" y1="0.0" x2="450" y2="0.0" stroke="#ddd"/>
+<text x="40" y="4.0" text-anchor="end" font-size="9" fill="#555">60</text>
+<text x="211.2" y="220" text-anchor="middle" font-size="9" fill="#555">128</text>
+<text x="235.1" y="220" text-anchor="middle" font-size="9" fill="#555">256</text>
+<text x="282.8" y="220" text-anchor="middle" font-size="9" fill="#555">1024</text>
+<text x="354.5" y="220" text-anchor="middle" font-size="9" fill="#555">8192</text>
+<text x="402.2" y="220" text-anchor="middle" font-size="9" fill="#555">32768</text>
+<text x="426.1" y="220" text-anchor="middle" font-size="9" fill="#555">65536</text>
+<text x="450.0" y="220" text-anchor="middle" font-size="9" fill="#555">131072</text>
+<polyline points="211.2,92.9 235.1,92.9 282.8,93.6 354.5,97.0 402.2,105.2 426.1,115.8 450.0,136.2" fill="none" stroke="#888" stroke-width="2"/>
+<polyline points="211.2,28.9 235.1,24.5 282.8,29.5 354.5,29.5 402.2,33.6 426.1,79.4 450.0,114.9" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+<text x="247.0" y="0" text-anchor="middle" font-size="12" font-weight="bold">Decode speed vs context (256 out)</text>
+<text x="247.0" y="236" text-anchor="middle" font-size="10" fill="#555">input tokens (context)</text>
+</g>
+</g>
+<g transform="translate(510,0)">
+<g transform="translate(0,18)">
+<line x1="44" y1="188.0" x2="450" y2="188.0" stroke="#ddd"/>
+<text x="40" y="192.0" text-anchor="end" font-size="9" fill="#555">0</text>
+<line x1="44" y1="141.0" x2="450" y2="141.0" stroke="#ddd"/>
+<text x="40" y="145.0" text-anchor="end" font-size="9" fill="#555">17</text>
+<line x1="44" y1="94.0" x2="450" y2="94.0" stroke="#ddd"/>
+<text x="40" y="98.0" text-anchor="end" font-size="9" fill="#555">34</text>
+<line x1="44" y1="47.0" x2="450" y2="47.0" stroke="#ddd"/>
+<text x="40" y="51.0" text-anchor="end" font-size="9" fill="#555">52</text>
+<line x1="44" y1="0.0" x2="450" y2="0.0" stroke="#ddd"/>
+<text x="40" y="4.0" text-anchor="end" font-size="9" fill="#555">69</text>
+<text x="44.0" y="220" text-anchor="middle" font-size="9" fill="#555">1</text>
+<text x="143.1" y="220" text-anchor="middle" font-size="9" fill="#555">8</text>
+<text x="209.2" y="220" text-anchor="middle" font-size="9" fill="#555">32</text>
+<text x="275.3" y="220" text-anchor="middle" font-size="9" fill="#555">128</text>
+<text x="341.4" y="220" text-anchor="middle" font-size="9" fill="#555">512</text>
+<text x="374.4" y="220" text-anchor="middle" font-size="9" fill="#555">1024</text>
+<text x="407.5" y="220" text-anchor="middle" font-size="9" fill="#555">2048</text>
+<text x="450.0" y="220" text-anchor="middle" font-size="9" fill="#555">5000</text>
+<polyline points="44.0,169.2 143.1,125.6 209.2,115.0 275.3,112.8 341.4,111.7 374.4,112.0 407.5,112.3 450.0,113.6" fill="none" stroke="#888" stroke-width="2"/>
+<polyline points="44.0,155.3 143.1,48.2 209.2,24.5 275.3,48.5 341.4,75.7 374.4,85.0 407.5,67.3 450.0,54.5" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+<text x="247.0" y="0" text-anchor="middle" font-size="12" font-weight="bold">Decode speed vs output (8k context)</text>
+<text x="247.0" y="236" text-anchor="middle" font-size="10" fill="#555">output tokens</text>
+</g>
+</g>
+<g transform="translate(30,246)">
+<line x1="0" y1="0" x2="18" y2="0" stroke="#2b6cb0" stroke-width="2"/>
+<text x="22" y="3" font-size="10" fill="#555">QED (K=2)</text>
+<line x1="90" y1="0" x2="108" y2="0" stroke="#888" stroke-width="2"/>
+<text x="112" y="3" font-size="10" fill="#555">mlx-lm greedy</text>
+</g>
+</svg>

@@ -1,0 +1,105 @@
+{
+  "model": "mlx-community/Qwen3.6-27B-4bit",
+  "draft": "mlx-community/Qwen3.5-0.8B-4bit",
+  "K": 2,
+  "context_sweep": [
+    {
+      "context": 128,
+      "greedy_tps": 30.3,
+      "qed_tps": 50.7,
+      "speedup": 1.68
+    },
+    {
+      "context": 256,
+      "greedy_tps": 30.3,
+      "qed_tps": 52.1,
+      "speedup": 1.72
+    },
+    {
+      "context": 1024,
+      "greedy_tps": 30.1,
+      "qed_tps": 50.5,
+      "speedup": 1.68
+    },
+    {
+      "context": 8192,
+      "greedy_tps": 29.0,
+      "qed_tps": 50.5,
+      "speedup": 1.74
+    },
+    {
+      "context": 32768,
+      "greedy_tps": 26.4,
+      "qed_tps": 49.2,
+      "speedup": 1.87
+    },
+    {
+      "context": 65536,
+      "greedy_tps": 23.0,
+      "qed_tps": 34.6,
+      "speedup": 1.51
+    },
+    {
+      "context": 131072,
+      "greedy_tps": 16.5,
+      "qed_tps": 23.3,
+      "speedup": 1.42
+    }
+  ],
+  "output_sweep": [
+    {
+      "output": 1,
+      "greedy_tps": 6.9,
+      "qed_tps": 12.0,
+      "speedup": 1.73
+    },
+    {
+      "output": 8,
+      "greedy_tps": 22.9,
+      "qed_tps": 51.3,
+      "speedup": 2.24
+    },
+    {
+      "output": 32,
+      "greedy_tps": 26.8,
+      "qed_tps": 60.0,
+      "speedup": 2.24
+    },
+    {
+      "output": 128,
+      "greedy_tps": 27.6,
+      "qed_tps": 51.2,
+      "speedup": 1.85
+    },
+    {
+      "output": 512,
+      "greedy_tps": 28.0,
+      "qed_tps": 41.2,
+      "speedup": 1.47
+    },
+    {
+      "output": 1024,
+      "greedy_tps": 27.9,
+      "qed_tps": 37.8,
+      "speedup": 1.35
+    },
+    {
+      "output": 2048,
+      "greedy_tps": 27.8,
+      "qed_tps": 44.3,
+      "speedup": 1.6
+    },
+    {
+      "output": 5000,
+      "greedy_tps": 27.3,
+      "qed_tps": 49.0,
+      "speedup": 1.8
+    }
+  ],
+  "verification": {
+    "note": "6 diverse prompts, 128 out: 5/6 exact, 1 cascade (67/128) from a trajectory-changing near-tie flip",
+    "diverged_tokens": 67,
+    "total_tokens": 768,
+    "rate": "8.7% (prompt-specific; see README)"
+  }
+}
