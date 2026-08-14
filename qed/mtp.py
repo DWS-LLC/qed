@@ -26,7 +26,7 @@ from mlx_lm.models.base import create_attention_mask
 from mlx_lm.models.cache import KVCache, make_prompt_cache, trim_prompt_cache
 from mlx_lm.models.qwen3_5 import DecoderLayer
 
-import spec_mlx  # monkeypatches GatedDeltaNet.__call__ + ArraysCache.trim
+from qed import engine as spec_mlx
 
 MTP_MODEL = "mlx-community/Qwen3.6-27B-MTP-4bit"
 
@@ -172,3 +172,37 @@ def speculative_generate_mtp(
             print(f"  cycle: accepted {n}/{mtp_depth}, total {ntoks}")
 
     return out, time.time() - t_start
+
+
+def load_mtp_inline(base_repo, model):
+    """Extract the native MTP head from a base HF model that ships it inline.
+
+    Qwen3.8-27B stores the head under ``mtp.*`` keys in the bf16 checkpoint with
+    norms shifted by -1 (mlx-lm's `sanitize` convention), so we add +1 back.
+    """
+    import json
+
+    from huggingface_hub import snapshot_download
+
+    snap = snapshot_download(base_repo)
+    idx = json.load(open(f"{snap}/model.safetensors.index.json"))
+    shards = {}
+    for k, shard in idx["weight_map"].items():
+        if k.startswith("mtp."):
+            shards.setdefault(shard, []).append(k)
+    if not shards:
+        raise RuntimeError(f"{base_repo} has no inline MTP head")
+    all_w = {}
+    for shard, keys in shards.items():
+        w = mx.load(f"{snap}/{shard}")
+        for k in keys:
+            all_w[k] = w[k]
+    w = {k.replace("mtp.", ""): v for k, v in all_w.items()}
+    for k in list(w):
+        if "norm" in k and w[k].ndim == 1:
+            w[k] = w[k] + 1.0
+    args = model.language_model.args
+    mtp = _make_mtp_module(args)
+    mtp.load_weights(list(w.items()), strict=True)
+    mx.eval(mtp.parameters())
+    return mtp
