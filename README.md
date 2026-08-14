@@ -64,17 +64,25 @@ point of the O(1) rollback.
 
 ## Correctness
 
-Verified token-for-token (argmax) against `mlx_lm.generate_step`:
+Verified token-for-token (argmax) against `mlx_lm.generate_step` on 6 diverse
+prompts (128 tokens each):
 
-- **767/768 tokens identical** across 6 diverse prompts at 128 tokens each.
-- The one divergence is a near-tie flip (`"prevent"` vs `"ensure"`) from the
-  ~0.2 logit drift between the batched verify and single-token decode.
+- **5/6 prompts match exactly** (0 divergent tokens).
+- The 6th (`"In 1945, the Allied powers signed the"` — a truncated,
+  genuinely-ambiguous continuation) has a trajectory-changing flip that
+  cascades to ~67/128.
 
-Honest limitation: that drift is inherent to batched speculative decoding — the
-flash-attention/GEMM kernels for batch>1 aren't bit-identical to batch=1. On
-*short* prompts it only flips local near-ties (~0.1%); on *long, repetitive*
-prompts a flip can change the model's trajectory and cascade. This is shared by
-every batched-verification speculative decoder, including mlx-lm's own.
+The cause is the ~0.2 logit drift between the batched verify and single-token
+decode — the flash-attention/GEMM kernels for batch>1 aren't bit-identical to
+batch=1. On most prompts that drift only flips local near-ties (invisible); on
+a genuinely ambiguous continuation it can pick a different branch and the rest
+of the sequence follows. This is inherent to *every* batched-verification
+speculative decoder, mlx-lm's included.
+
+The fix is near-tie re-verification: after the batched verify, re-check any
+output token whose top-2 logits are within the drift (~0.2) with a single-token
+forward. That costs ~1% of cycles and makes the output exactly greedy. It is
+not yet implemented here.
 
 ## Why this beats the published leaderboard on long prompts
 

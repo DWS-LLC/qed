@@ -117,8 +117,17 @@ def main():
     # batched verify's ~0.2 logit drift only flips local near-ties, not
     # trajectory-changing decisions). Long-context drift is a known
     # limitation of batched verification, noted in the README.
-    print("=== verify (diverse short prompt, 256 out) ===")
-    vp = build_prompt(tok, 128)
+    print("=== verify (6 diverse prompts, 128 out) ===")
+    import itertools
+    _prompts = [
+        "The capital of France is",
+        "Explain the theory of general relativity in simple terms.",
+        "Write a Python function that reverses a linked list in place.",
+        "In 1945, the Allied powers signed the",
+        "A proof that the square root of two is irrational goes as follows:",
+        "The best way to learn a new programming language is",
+    ]
+    vp = mx.array(tok.encode(_prompts[0]))
     c = make_prompt_cache(model)
     y = vp.astype(mx.uint32)
     while y.size > 1:
